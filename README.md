@@ -1,3 +1,3 @@
-# FarmBattle 0.1.7
-Vollständiges Paket. Inhalt in lokalen Repository-Ordner kopieren, Commit FarmBattle Version 0.1.7, Push origin, GitHub Actions prüfen.
-Neu: Rivalitäten mit wechselnden Demo-Meldungen, Duellstatistik und lokal gespeicherter Demo-Revanche; DorfBattle mit Beispielrangliste. Erfolgsfilter entfernt, fünf grafische Stufen und kompakte Detailansicht. Logo, Icons und Landschaften unverändert. Keine Live-Daten, keine echte Herausforderung oder Ortswertung. Lokale Profildaten bleiben erhalten. Syntaxprüfung durchgeführt; Browser-/Gerätetest offen.
+# FarmBattle 0.1.8
+Vollständiges Paket. Inhalt in Repository kopieren, Commit FarmBattle Version 0.1.8, Push origin, Actions prüfen.
+Neu: gemeinsame Rivalen-/DorfBattle-Fläche, eigenes Dorfmotiv, sportliche Podestzahlen, lokale Benachrichtigungshistorie mit Lesestatus und Einstellungen. Keine automatische Rivalenrotation. Beispielmeldungen inklusive zusammengefasster Daily-Meldung; keine Live-Ereignisse oder Push-Nachrichten. Browser-/Gerätetest offen.
