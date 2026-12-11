@@ -1,4 +1,3 @@
-# FarmBattle 0.1.6
-ZIP vollständig entpacken und Inhalte im GitHub-Repository im Hauptverzeichnis hochladen, inklusive assets. Commit: FarmBattle Version 0.1.6.
-Logo und App-Icons unverändert als Dateien, Logoanzeige ca. 8 % größer. 24 Erfolgsreihen mit fünf Stufen, 120 SVG-Abzeichen, Filter und Detaildialoge. Dashboard-Kachel vollständig anklickbar. Animationen in Profil abschaltbar; reduzierte Bewegung des Betriebssystems wird berücksichtigt.
-Alle Spiel- und Erfolgswerte sind Demo-Daten; keine echte Vergabe, kein Supabase. Spielertitel Level 18 Feldprofi; Siegesheld statt Ackerheld als Erfolg zur Unterscheidung. Schwellenwerte vorläufig. Bestehende Profil-/Freundesdaten bleiben lokal erhalten. JavaScript-Syntax geprüft; Gerätetest offen.
+# FarmBattle 0.1.7
+Vollständiges Paket. Inhalt in lokalen Repository-Ordner kopieren, Commit FarmBattle Version 0.1.7, Push origin, GitHub Actions prüfen.
+Neu: Rivalitäten mit wechselnden Demo-Meldungen, Duellstatistik und lokal gespeicherter Demo-Revanche; DorfBattle mit Beispielrangliste. Erfolgsfilter entfernt, fünf grafische Stufen und kompakte Detailansicht. Logo, Icons und Landschaften unverändert. Keine Live-Daten, keine echte Herausforderung oder Ortswertung. Lokale Profildaten bleiben erhalten. Syntaxprüfung durchgeführt; Browser-/Gerätetest offen.
