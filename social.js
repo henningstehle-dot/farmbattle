@@ -1,6 +1,6 @@
 /* Live social views; existing card and podium styles are reused. */
 const FBSocial=(()=>{
- const rpc=(n,a={})=>fbData('rpc/'+n,'POST',a);
+ const rpc=(n,a={})=>FB7Request(n,a);
  const routes=['friends','ranking','rivals'];
  let tab='list', serial=0, rankMode='elo';
  const route=()=>location.hash.slice(1);
@@ -31,7 +31,7 @@ const FBSocial=(()=>{
     }
    }
    if(n===serial&&panel()===el&&route()===r&&profile.uid===uid&&!fbGuest)el.innerHTML=html;
-  }catch(e){if(n===serial&&panel()===el)el.textContent='Daten konnten nicht geladen werden: '+e.message;}
+  }catch(e){if(n===serial&&panel()===el){el.textContent='Daten konnten nicht geladen werden: '+e.message;const b=document.createElement('button');b.textContent='Erneut versuchen';b.onclick=()=>draw();el.append(b);}}
  }
  document.addEventListener('click',async e=>{const r=e.target.closest('[data-rank-mode]');if(r&&panel()){rankMode=r.dataset.rankMode;draw();return;}const b=e.target.closest('[data-fbs-tab],[data-fbs-action]');if(!b||!panel()||fbGuest)return;if(b.dataset.fbsTab){tab=b.dataset.fbsTab;draw();return;}b.disabled=true;try{if(b.dataset.fbsAction==='duel'){await rpc('fb_duel_invite',{p_target:b.dataset.fbsId});location.hash='duels';return;}await rpc('fb_friend_action',{p_target:b.dataset.fbsId,p_action:b.dataset.fbsAction});await draw();}catch(err){b.disabled=false;const p=document.createElement('p');p.textContent=err.message;panel()?.append(p);}});
  document.addEventListener('submit',e=>{if(e.target.id!=='fbs-search')return;e.preventDefault();draw(new FormData(e.target).get('q').trim());});
