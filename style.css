@@ -14,3 +14,4 @@ header{height:84px}header img{height:80px;width:min(60.5%,248px)}.achievementlin
 
 .village-open{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}.village-open:focus-visible{outline:2px solid #356b32;outline-offset:2px}
 .auth-locked .app{display:none}#authgate{max-width:480px;margin:0 auto;padding:24px 18px}#authgate[hidden]{display:none}#authgate>img{display:block;width:min(300px,85%);margin:0 auto 20px}#authgate .editform{display:grid;gap:14px}#authgate h1{margin:0}#authgate button{min-height:44px}#authmessage{color:#74441c;overflow-wrap:anywhere}#authgate input{width:100%;box-sizing:border-box}
+#authgate input[type=checkbox]{width:auto}#authgate input[type=file][hidden]{display:none}#authgate .face{margin:auto}#authgate .small{line-height:1.45}#authgate [data-auth=guest]{background:#f4f8e9;color:#315d28;border:1px solid #b8cba9;border-radius:12px} [hidden]{display:none!important}
