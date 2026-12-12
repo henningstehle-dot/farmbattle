@@ -2,7 +2,7 @@
 const FBSocial=(()=>{
  const rpc=(n,a={})=>fbData('rpc/'+n,'POST',a);
  const routes=['friends','ranking','rivals'];
- let tab='list', serial=0;
+ let tab='list', serial=0, rankMode='elo';
  const route=()=>location.hash.slice(1);
  const panel=()=>document.querySelector('#fb-social');
  const view=()=>'<section id="fb-social" aria-live="polite">Daten werden geladen …</section>';
@@ -15,14 +15,14 @@ const FBSocial=(()=>{
   try{
    let html='';
    if(r==='ranking'){
-    const rows=await rpc('fb_rankings');
-    const podium=[2,1,3].map(place=>{const p=rows.find(x=>Number(x.place)===place);return p?`<div class="podiumplayer p${place}"><div class="face">${avatar(p.player_id===profile.id?profile.photo:'')}</div><strong>${esc(p.nickname)}</strong><span>${Number(p.rating).toLocaleString('de-DE')} Punkte</span><div class="step"><svg viewBox="0 0 80 65" role="img" aria-label="Platz ${place}"><text x="40" y="49" text-anchor="middle">${place}</text></svg></div></div>`:''}).join('');
-    html=`<div class="podium">${podium}</div><div class="rankrows">${rows.map(p=>`<div class="rankrow ${p.player_id===profile.id?'mine':''}"><b>#${Number(p.place)}</b><div class="face">${avatar(p.player_id===profile.id?profile.photo:'')}</div><span>${esc(p.nickname)}${p.player_id===profile.id?' · Du':''}</span><strong>${Number(p.rating).toLocaleString('de-DE')}</strong></div>`).join('')}</div>`;
+    const rows=await rpc(rankMode==='xp'?'fb_xp_rankings':'fb_rankings');
+    const podium=[2,1,3].map(place=>{const p=rows.find(x=>Number(x.place)===place);return p?`<div class="podiumplayer p${place}"><div class="face">${avatar(p.player_id===profile.id?profile.photo:'')}</div><strong>${esc(p.nickname)}</strong><span>${Number(p.rating).toLocaleString('de-DE')} ${rankMode==='xp'?'XP':'Elo'}</span><div class="step"><svg viewBox="0 0 80 65" role="img" aria-label="Platz ${place}"><text x="40" y="49" text-anchor="middle">${place}</text></svg></div></div>`:''}).join('');
+    html=`<div class="tabs"><button data-rank-mode="elo" class="${rankMode==='elo'?'selected':''}">Elo</button><button data-rank-mode="xp" class="${rankMode==='xp'?'selected':''}">XP</button></div><div class="podium">${podium}</div><div class="rankrows">${rows.map(p=>`<div class="rankrow ${p.player_id===profile.id?'mine':''}"><b>#${Number(p.place)}</b><div class="face">${avatar(p.player_id===profile.id?profile.photo:'')}</div><span>${esc(p.nickname)}${p.player_id===profile.id?' · Du':''}</span><strong>${Number(p.rating).toLocaleString('de-DE')}</strong></div>`).join('')}</div>`;
    }else if(r==='rivals'){
     const rows=await rpc('fb_rival_list');html=rows.map(p=>card(p,btn(p.id,'unrival','Entfernen'))).join('')||'<p>Noch keine Rivalen. Über die Spielersuche kannst du Rivalen hinzufügen.</p>';html+='<button data-go="friends">Spieler finden</button>';
    }else{
     const rows=await rpc('fb_social_list');html=tabs();
-    if(tab==='list')html+=rows.filter(p=>p.accepted).map(p=>card(p,btn(p.id,'rival','Rivale')+btn(p.id,'remove','Entfernen'))).join('')||'<p>Noch keine Freunde.</p>';
+    if(tab==='list')html+=rows.filter(p=>p.accepted).map(p=>card(p,btn(p.id,'duel','Duell')+btn(p.id,'rival','Rivale')+btn(p.id,'remove','Entfernen'))).join('')||'<p>Noch keine Freunde.</p>';
     if(tab==='requests')html+=rows.filter(p=>!p.accepted).map(p=>card(p,(p.incoming?btn(p.id,'accept','Annehmen'):'<small>Gesendet</small>')+btn(p.id,'remove',p.incoming?'Ablehnen':'Stornieren'))).join('')||'<p>Keine offenen Anfragen.</p>';
     if(tab==='invite')html+=`<div class="card"><h2>Deine Spieler-ID</h2><p>${esc(profile.id)}</p></div>`;
     if(tab==='search'){
@@ -33,7 +33,7 @@ const FBSocial=(()=>{
    if(n===serial&&panel()===el&&route()===r&&profile.uid===uid&&!fbGuest)el.innerHTML=html;
   }catch(e){if(n===serial&&panel()===el)el.textContent='Daten konnten nicht geladen werden: '+e.message;}
  }
- document.addEventListener('click',async e=>{const b=e.target.closest('[data-fbs-tab],[data-fbs-action]');if(!b||!panel()||fbGuest)return;if(b.dataset.fbsTab){tab=b.dataset.fbsTab;draw();return;}b.disabled=true;try{await rpc('fb_friend_action',{p_target:b.dataset.fbsId,p_action:b.dataset.fbsAction});await draw();}catch(err){b.disabled=false;const p=document.createElement('p');p.textContent=err.message;panel()?.append(p);}});
+ document.addEventListener('click',async e=>{const r=e.target.closest('[data-rank-mode]');if(r&&panel()){rankMode=r.dataset.rankMode;draw();return;}const b=e.target.closest('[data-fbs-tab],[data-fbs-action]');if(!b||!panel()||fbGuest)return;if(b.dataset.fbsTab){tab=b.dataset.fbsTab;draw();return;}b.disabled=true;try{if(b.dataset.fbsAction==='duel'){await rpc('fb_duel_invite',{p_target:b.dataset.fbsId});location.hash='duels';return;}await rpc('fb_friend_action',{p_target:b.dataset.fbsId,p_action:b.dataset.fbsAction});await draw();}catch(err){b.disabled=false;const p=document.createElement('p');p.textContent=err.message;panel()?.append(p);}});
  document.addEventListener('submit',e=>{if(e.target.id!=='fbs-search')return;e.preventDefault();draw(new FormData(e.target).get('q').trim());});
  return {view,draw};
 })();
