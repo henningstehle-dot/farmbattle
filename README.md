@@ -1,3 +1,2 @@
-# FarmBattle 0.1.10
-Vollständiges Paket. Inhalt in Repository kopieren, Commit FarmBattle Version 0.1.10, Push origin, Actions prüfen.
-Neu: gemeinsame Rivalen-/DorfBattle-Fläche, eigenes Dorfmotiv, sportliche Podestzahlen, lokale Benachrichtigungshistorie mit Lesestatus und Einstellungen. Keine automatische Rivalenrotation. Beispielmeldungen inklusive zusammengefasster Daily-Meldung; keine Live-Ereignisse oder Push-Nachrichten. Browser-/Gerätetest offen.
+# FarmBattle 0.2.0
+Basis 0.1.10. Interner Auth-Test mit Supabase REST API, E-Mail/Passwort, Bestätigung, Recovery, Sitzungsrefresh, Profilabfrage und Speicherung. Modul 01 muss installiert sein. SMTP nur autorisierte Teamadressen; 2 E-Mails/h. Passwort-Recovery mit aktivierter Current-Password-Anforderung muss live geprüft werden. Keine normale Passwortänderung oder E-Mail-Änderung im Profil. Foto lokal pro Konto, keine Storage-Anbindung. Wettbewerbe, Freunde, Erfolge und Ranglisten weiterhin Demo; keine echten Spiele. Profilupdates sind mehrere Requests, nicht atomar. Browser- und Live-Tests ausstehend. Kein Secret Key enthalten. GitHub Desktop: Inhalt ins Repository kopieren, Commit, Push, Actions prüfen.
