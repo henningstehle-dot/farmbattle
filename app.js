@@ -76,5 +76,5 @@ screens.friendduel=['Freunde-Duell',()=>FBExtra.view()];
 screens.duels=['Offene Duelle',()=>FBExtra.view()];
 screens.xp=['Meine Erfahrungspunkte',()=>FBExtra.view()];
 const fbRender5=render;
-render=function(){fbRender5();if(fbReady&&!fbGuest)FBExtra.draw();};
+render=function(){fbRender5();if(fbReady&&!fbGuest){FBExtra.draw();FBGame.dailyStatus();}};
 fbInit();
